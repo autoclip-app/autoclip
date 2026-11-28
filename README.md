@@ -1,2 +1,276 @@
-# autoclip
-Download AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。
+<div align="center">
+
+<img src="src-tauri/icons/128x128.png" alt="AutoClip" width="76" height="76">
+
+# AutoClip
+
+### Turn any video, link, or live stream into ready-to-post clips.
+
+**The open-source OpusClip alternative** — local-first AI clipping for **podcasts, interviews, and gaming streams** with smart reframing, captions, covers, titles, and built-in **MCP for AI agents**. Zero subscriptions, no paywall.
+
+<br>
+
+<p>
+  ⭐ <em>Free, MIT-licensed, zero subscriptions — everything cuts and renders on your machine. Star the repo if you find it useful!</em>
+</p>
+
+</div>
+
+---
+
+## Overview
+
+Drop in a link, local video, or **live stream replay** — AutoClip finds the best moments, tracks the speaker, burns in captions, generates covers, and exports ready-to-post clips for TikTok, Shorts, Reels, YouTube, Douyin, Xiaohongshu, and Bilibili.
+
+**Local-first by design:** cutting and rendering run directly on your computer with no upload queues and no monthly fee. Bring your own API key or run 100% offline with **Ollama / LM Studio + Whisper / SenseVoice**.
+
+![AutoClip v1.6 Live Stream Replays Walkthrough](docs/images/v1.6/autoclip-v1.6-demo.gif)
+
+<p align="center"><em>Home → 6 Live Replay sources → OBS WebSocket setup → Twitch import → Finished clip with captions &amp; one-click publish.</em></p>
+
+---
+
+## What's New in v1.6
+
+| Feature | Details |
+| :--- | :--- |
+| **6 Live Replay Sources** | Dedicated **Live Replay** tab supporting **OBS Studio, Twitch, YouTube, Kick, Discord, and local recordings**. |
+| **OBS Auto-Capture** | Connect OBS WebSocket (`4455`), trim losslessly (`-c copy`), and auto-queue clips right after you end stream. |
+| **Game Highlights** | Generalized highlight detection supporting **8s+** standalone plays with tighter vision/OCR budgets. |
+| **One-Click Repurpose** | Unified playable clip cards — switch target platforms in one click without losing previous exports. |
+| **34-Template Studio & 3D Depth** | 5 built-in + **29 hot-updatable viral templates** (editorial serif, cinema letterbox, magenta beat cut, red list hook, KPI stats, karaoke pill, and **5 local ONNX 3-layer 3D depth templates** where giant typography passes cleanly behind the speaker at 119 FPS on CPU). Browse the live Template Gallery or clone any reference video via `skills/template-cloner`. |
+| **20 Languages** | Full desktop UI, tray menus, and docs in 20 languages (`+ it, pl, th, nl, uk, hi, ar`) with Arabic RTL support. |
+
+<details>
+<summary>📸 Inside the App (5 screenshots)</summary>
+
+<table width="100%">
+<tr>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/v1.6/en-01-home.jpg" alt="Home screen with Link, File, and Live Replay tabs"><br>
+<em>Home screen — Link, File, and Live Replay</em>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/v1.6/en-02-replays-obs.jpg" alt="Live Replay 6-source picker"><br>
+<em>Live Replay — 6 replay sources</em>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/v1.6/en-03-replays-obs-settings.jpg" alt="Inline OBS Studio WebSocket connection settings"><br>
+<em>Inline OBS Studio WebSocket settings</em>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/v1.6/en-04-replays-twitch.jpg" alt="Twitch replay import"><br>
+<em>Twitch import &amp; local recording picker</em>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2">
+<img src="docs/images/v1.6/en-05-result-card.jpg" width="75%" alt="Finished clip with Twitch source attribution"><br>
+<em>Finished clip — source attribution, 9:16 crop, captions, and one-click Download / Publish / Redo</em>
+</td>
+</tr>
+</table>
+
+</details>
+
+---
+
+## Examples
+
+Clips rendered by AutoClip. Language labels indicate burned-in subtitle language.
+
+### Vertical · Interview &amp; Podcast
+
+<table width="100%">
+<tr>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/gates-ezra-01.jpg" width="180" alt="Bill Gates"><br>
+<strong>Bill Gates</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.youtube.com/watch?v=A_156w0aYtU">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/ai-labs-debate-01.jpg" width="180" alt="AI Experts Debate"><br>
+<strong>AI Experts Debate</strong><br>
+Interview · Shorts · EN<br>
+<a href="https://www.youtube.com/watch?v=OhOmLqR5nN4">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/robbins-36months-01.jpg" width="180" alt="Tony Robbins"><br>
+<strong>Tony Robbins</strong><br>
+Podcast · Douyin · ZH<br>
+<a href="https://www.youtube.com/watch?v=DuRcrbP3kag">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/garfield-poehler-01.jpg" width="180" alt="Andrew Garfield × Amy Poehler"><br>
+<strong>Garfield × Poehler</strong><br>
+Podcast · Shorts · EN<br>
+<a href="https://www.youtube.com/watch?v=OJV8AaWCxQQ">Source</a>
+</td>
+</tr>
+</table>
+
+### Landscape · Original Aspect Ratio
+
+<table width="100%">
+<tr>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/demos/luyu-tongliya-01.jpg" width="360" alt="Tong Liya × Lu Yu"><br>
+<strong>佟丽娅 × 鲁豫</strong> · 16:9 · Bilibili · ZH<br>
+<a href="https://www.bilibili.com/video/BV1qheu6kEFV/">Source</a>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="docs/images/demos/altman-uses-ai-01.jpg" width="360" alt="Sam Altman"><br>
+<strong>Sam Altman</strong> · 16:9 · Bilibili · ZH<br>
+<a href="https://www.youtube.com/watch?v=jZh55CQwSh8">Source</a>
+</td>
+</tr>
+</table>
+
+<details>
+<summary>See 10 more clips</summary>
+
+<table width="100%">
+<tr>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/neumann-doac-01.jpg" width="180" alt="Adam Neumann"><br>
+<strong>Adam Neumann</strong><br>
+Podcast · TikTok · EN<br>
+<a href="https://www.youtube.com/watch?v=IQ4JVWdj4Q0">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/luyu-xiaoqi-02.jpg" width="180" alt="Xiao Qi × Lu Yu"><br>
+<strong>小奇 × 鲁豫</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.bilibili.com/video/BV1ighy6AEPz/">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/luyu-guokeyu-01.jpg" width="180" alt="Guo Keyu × Lu Yu"><br>
+<strong>郭柯宇 × 鲁豫</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.bilibili.com/video/BV1LDYV6HEXR/">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/dafoe-hot-ones-01.jpg" width="180" alt="Willem Dafoe"><br>
+<strong>Willem Dafoe</strong><br>
+Podcast · TikTok · EN<br>
+<a href="https://www.youtube.com/watch?v=YqugY2zTIoI">Source</a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/tim-luoyonghao-01.jpg" width="180" alt="TIM × Luo Yonghao"><br>
+<strong>TIM × 罗永浩</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.bilibili.com/video/BV1B5xkzPEhx/">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/jensen-dwarkesh-01.jpg" width="180" alt="Jensen Huang"><br>
+<strong>Jensen Huang</strong><br>
+Interview · Xiaohongshu · ZH<br>
+<a href="https://www.youtube.com/watch?v=Hrbq66XqtCo">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/karpathy-dwarkesh-01.jpg" width="180" alt="Andrej Karpathy"><br>
+<strong>Andrej Karpathy</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.youtube.com/watch?v=lXUZvyajciY">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/apple-a20-01.jpg" width="180" alt="A20 Pro"><br>
+<strong>A20 Pro</strong><br>
+Interview · Xiaohongshu · ZH<br>
+<a href="https://www.bilibili.com/video/BV1e4Y96FEaJ/">Source</a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/stallone-nyt-01.jpg" width="180" alt="Sylvester Stallone"><br>
+<strong>Sylvester Stallone</strong><br>
+Interview · Douyin · ZH<br>
+<a href="https://www.youtube.com/watch?v=ccs-B_nTfZs">Source</a>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/images/demos/mrbeast-colin-samir-01.jpg" width="180" alt="MrBeast"><br>
+<strong>MrBeast</strong><br>
+Podcast · TikTok · EN<br>
+<a href="https://www.youtube.com/watch?v=9IQ_ldV9z_A">Source</a>
+</td>
+<td></td>
+<td></td>
+</tr>
+</table>
+
+</details>
+
+Source copyrights remain with their original creators.
+
+---
+
+## Install
+
+[View all releases](../../releases)
+
+| Platform | Download | Run |
+|----------|----------|-----|
+| **Windows x64** | [autoclip-x64-setup.7z](../../releases) | Run installer → launch AutoClip Desktop |
+| **Linux x64** | [autoclip-Linux-x64.run](../../releases) | `chmod +x` → run installer |
+| **macOS Apple Silicon** | [aarch64.dmg](../../releases) | Open DMG → drag to Applications |
+
+Portable Python and FFmpeg are bundled. Installers are built publicly on GitHub Actions (`Desktop Build`) with `build-provenance.json` SHA-256 verification. First launch on an unsigned build: on **macOS** run `xattr -dr com.apple.quarantine "/Applications/AutoClip Desktop.app"` (or *System Settings → Privacy &amp; Security → Open Anyway*); on **Windows** click **More info → Run anyway** on SmartScreen.
+
+---
+
+## Quick Start
+
+1. Open **Settings**, pick a cloud provider (or start Ollama / LM Studio), test the connection, and save — or click **Try the built-in example** with no API key.
+2. Paste a video link, drop a file, or switch to **Live Replay** to connect OBS or import a stream recording. Pick your platforms and click **Generate**.
+
+---
+
+## Benchmarks
+
+Measured on an Apple Silicon Mac (LLM cost estimated with `qwen-plus`; excludes cloud ASR and AI image generation; check your provider bill for exact usage):
+
+| Input | Source | Time &amp; Output | Est. LLM Cost |
+| :--- | :--- | ---: | ---: |
+| **With existing subtitles** | Jensen Huang · 1h 43m (EN → Xiaohongshu) | **7.5 min / 10 clips** | **¥0.09** |
+| **No subtitles (local Whisper)** | TIM × Luo Yonghao · 2h 52m (ZH → Douyin) | 29.5 min / 10 clips | ¥0.20 |
+
+---
+
+## FAQ
+
+<details>
+<summary>Is AutoClip free? Do I need an API key?</summary>
+
+Yes — AutoClip is free and MIT-licensed. Cloud analysis, transcription, and AI covers use your own API keys at provider rates (local cover layout is free by default). Ollama and LM Studio require no cloud key. Direct publishing uses your own Bilibili or [Upload-Post](https://www.upload-post.com) account.
+
+</details>
+
+<details>
+<summary>Does my video get uploaded to the cloud?</summary>
+
+Cutting and rendering run locally. Cloud analysis only sends transcript text; vision models only receive sampled frames; cloud ASR uploads audio. Running local LLMs + Whisper / SenseVoice keeps everything offline. Analytics and crash reports can be turned off in Settings.
+
+</details>
+
+<details>
+<summary>What kind of videos work best?</summary>
+
+Podcasts, interviews, talks, courses, and gaming live stream replays (OBS / Twitch / YouTube / Kick / Discord). Sources with existing subtitles are fastest; otherwise use local Whisper / SenseVoice or cloud ASR. For gameplay or low-dialogue streams, enable a vision-capable model.
+
+</details>
+
+<details>
+<summary>Why weren't any clips generated?</summary>
+
+Check the failed stage: subtitles/transcription, model connection, FFmpeg, disk space, or platform length limits (YouTube long-form requires ≥180s; use Shorts, TikTok, or Bilibili for shorter clips). If it still fails, open an issue with `autoclip --version`, OS, model, and redacted logs, or check Known Issues (#96).
+
+</details>
+
+---
+
+Built with FastAPI, React, Tauri, FFmpeg, yt-dlp, Whisper, and FunASR. MIT License.
